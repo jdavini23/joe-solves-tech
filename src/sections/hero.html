@@ -1,50 +1,69 @@
-<!-- ====================== HERO ====================== -->
+<!-- ====================== HERO ======================
+       The right-hand sheet is a sample of the actual deliverable, for a
+       made-up business. No dollar figures: $149 is the only price on the page.
+  =================================================== -->
   <section class="hero">
-    <div class="hero__mesh" aria-hidden="true"></div>
-    <div class="blob blob--1" aria-hidden="true"></div>
-    <div class="blob blob--2" aria-hidden="true"></div>
-    <div class="blob blob--3" aria-hidden="true"></div>
-    <div class="hero__fade" aria-hidden="true"></div>
-
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="status reveal">
-          <span class="status__dot" aria-hidden="true"></span>
-          Site Rescue
+        <p class="hero__kicker">Site Rescue, for small businesses in Portland, Tigard, and Beaverton</p>
+
+        <h1>Find out what your website is costing you.</h1>
+
+        <p class="hero__sub">
+          A one-page, plain-English diagnostic: what&rsquo;s broken, what it costs you, and the fix I would do first.
         </p>
 
-        <h1 class="reveal" style="--d:80ms">Find out what your website is <span class="swash-word">costing you.<svg class="swash" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 13.4c16.2-3.1 39.4-4.8 69.6-5.1 22.1-.2 45.9.5 71.4 2.2 17.6 1.2 34.6 2.9 51 5.1"/></svg></span></h1>
-
-        <p class="hero__sub reveal" style="--d:160ms">
-          A one-page, plain-English diagnostic: what&rsquo;s broken, what it costs you, and the fix I would do first. For small businesses in Portland, Tigard, and Beaverton.
-        </p>
-
-        <ul class="hero__facts reveal" style="--d:200ms">
+        <ul class="hero__facts">
           <li>$149 that comes off the fix</li>
           <li>Back in three days</li>
           <li>By email. No sales calls.</li>
         </ul>
 
-        <div class="hero__actions reveal" style="--d:240ms">
-          <a class="btn btn--light btn--sparkle" href="mailto:joedavini23@gmail.com?subject=Site%20Rescue&amp;body=Hi%20Joe%2C%0A%0ABusiness%20name%3A%0AWebsite%3A%0AWhat%20you%20sell%3A%0A%0AThe%20one%20thing%20bugging%20you%3A%0A%0AWhat%20you%20want%20to%20happen%3A%0A%0AWhat%20you%20have%20tried%3A%0A%0ATools%20(site%2C%20CRM%2C%20email%2C%20scheduling)%3A%0A%0ARough%20budget%3A%0ADeadline%3A%0A">Email me about Site Rescue</a>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="mailto:joedavini23@gmail.com?subject=Site%20Rescue&amp;body=Hi%20Joe%2C%0A%0ABusiness%20name%3A%0AWebsite%3A%0AWhat%20you%20sell%3A%0A%0AThe%20one%20thing%20bugging%20you%3A%0A%0AWhat%20you%20want%20to%20happen%3A%0A%0AWhat%20you%20have%20tried%3A%0A%0ATools%20(site%2C%20CRM%2C%20email%2C%20scheduling)%3A%0A%0ARough%20budget%3A%0ADeadline%3A%0A">Email me about Site Rescue</a>
           <button type="button" class="copy-email" data-copy-email="joedavini23@gmail.com" hidden>
             <span class="copy-email__label">Or copy my email address</span>
           </button>
         </div>
       </div>
 
-      <!-- Photo: Joe, self-hosted, metadata stripped. The wrapper carries a
-           warm gradient, so a failed load degrades to a designed surface
-           rather than a broken box. -->
-      <div class="hero__media reveal" style="--d:320ms">
-        <img
-          src="/img/joe-664.jpg"
-          srcset="/img/joe-400.jpg 400w, /img/joe-664.jpg 664w"
-          sizes="(min-width: 1200px) 432px, (min-width: 960px) calc((100vw - 120px) * 0.4), calc(100vw - 40px)"
-          alt="Joe Davini smiling, holding his young daughter on a garden path."
-          width="664" height="830"
-          loading="eager" fetchpriority="high" decoding="async"
-          onerror="this.remove()">
-      </div>
+      <figure class="sheet" aria-labelledby="sheet-caption">
+        <div class="sheet__stack">
+        <div class="sheet__paper">
+          <div class="sheet__head">
+            <p class="sheet__title">Site Rescue diagnostic</p>
+            <p class="sheet__for">Rosebud Cleaning, a made-up business</p>
+          </div>
+
+          <p class="sheet__label">Findings, ranked by what they cost</p>
+          <ol class="sheet__findings">
+            <li class="sheet__top">
+              <span class="sheet__what">The quote form sends to an inbox nobody checks.</span>
+              <span class="sheet__cost">Costs: every web lead</span>
+              <svg class="sheet__circle" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M172 5C92 2 16 12 6 38c-6 24 66 40 156 39 86-1 136-15 134-39-2-24-64-34-144-33-40 1-72 5-96 12"/></svg>
+            </li>
+            <li>
+              <span class="sheet__what">On a phone, the call button sits below three screens of photos.</span>
+              <span class="sheet__cost">Costs: most mobile callers</span>
+            </li>
+            <li>
+              <span class="sheet__what">Google shows last year&rsquo;s opening hours.</span>
+              <span class="sheet__cost">Costs: some weekend calls</span>
+            </li>
+          </ol>
+
+          <p class="sheet__label">First fix</p>
+          <p class="sheet__fix">Send the form to your phone as a text. One afternoon.</p>
+
+          <p class="sheet__label">Options, each at a fixed price</p>
+          <dl class="sheet__options">
+            <div><dt>A</dt><dd>The form and the call button</dd></div>
+            <div><dt>B</dt><dd>A, plus hours and listings</dd></div>
+            <div><dt>C</dt><dd>B, plus a faster home page</dd></div>
+          </dl>
+        </div>
+        </div>
+        <figcaption id="sheet-caption" class="sheet__caption">A sample diagnostic for a made-up cleaning company. Yours is about your site.</figcaption>
+      </figure>
     </div>
   </section>

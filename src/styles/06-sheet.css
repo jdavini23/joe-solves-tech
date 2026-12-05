@@ -1,0 +1,96 @@
+/* ==========================================================================
+   The sample diagnostic: the canary copy of a work order, with the top
+   finding circled in ballpoint. This is the page's one loud element.
+   ========================================================================== */
+.sheet{
+  position:relative;
+  max-width:460px;
+  justify-self:center;
+  width:100%;
+}
+@media (min-width:960px){ .sheet{ justify-self:end; } }
+
+.sheet__paper{
+  position:relative;
+  padding:var(--s-5) var(--s-5) var(--s-5) calc(var(--s-5) + 22px);
+  background-color:var(--canary);
+  /* the red margin rule */
+  background-image:linear-gradient(90deg, transparent 22px, var(--margin) 22px, var(--margin) 23px, transparent 23px);
+  border-radius:2px;
+  transform:rotate(-1.6deg);
+  box-shadow:
+    0 1px 0 var(--canary-deep),
+    0 2px 3px rgba(23,33,58,0.10),
+    0 18px 36px -18px rgba(23,33,58,0.45);
+  font-family:var(--font-display);
+  color:var(--carbon);
+}
+/* the white top copy, torn off and left underneath */
+.sheet__stack{ position:relative; }
+.sheet__stack::before{
+  content:""; position:absolute; inset:10px -8px -10px 10px;
+  background:#FBFBF8;
+  border-radius:2px;
+  transform:rotate(2.2deg);
+  box-shadow:0 2px 4px rgba(23,33,58,0.10);
+}
+@media (min-width:600px){
+  .sheet__paper{ padding:var(--s-6) var(--s-6) var(--s-6) calc(var(--s-6) + 26px); }
+}
+
+.sheet__head{
+  padding-bottom:var(--s-3);
+  border-bottom:2px solid var(--carbon);
+}
+.sheet__title{ font-size:var(--t-h3); font-weight:800; font-stretch:82%; line-height:1.1; }
+.sheet__for{ margin-top:var(--s-1); font-size:var(--t-small); color:var(--carbon); opacity:0.8; }
+
+.sheet__label{
+  margin-top:var(--s-4);
+  font-size:var(--t-small); font-weight:700; font-stretch:90%;
+}
+
+.sheet__findings{ counter-reset:finding; margin-top:var(--s-2); display:grid; gap:var(--s-3); }
+.sheet__findings li{
+  position:relative;
+  counter-increment:finding;
+  display:grid; grid-template-columns:1.4em 1fr; column-gap:var(--s-2);
+  font-size:var(--t-ui); line-height:1.35;
+}
+.sheet__findings li::before{
+  content:counter(finding);
+  grid-row:span 2;
+  font-weight:800;
+}
+.sheet__what{ font-weight:500; }
+.sheet__cost{ font-size:var(--t-small); font-weight:600; color:var(--margin); }
+
+/* ballpoint loop around the costliest finding */
+.sheet__circle{
+  position:absolute;
+  left:-28px; top:-16px;
+  width:calc(100% + 40px); height:calc(100% + 34px);
+  overflow:visible; pointer-events:none;
+}
+.sheet__circle path{
+  fill:none; stroke:var(--pen); stroke-width:2.4;
+  stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:1; stroke-dashoffset:1;
+  animation:pen-loop 1100ms cubic-bezier(0.55,0.1,0.35,1) 500ms forwards;
+}
+@keyframes pen-loop{ to{ stroke-dashoffset:0; } }
+
+.sheet__fix{ margin-top:var(--s-1); font-size:var(--t-ui); font-weight:500; line-height:1.35; }
+
+.sheet__options{ margin-top:var(--s-2); display:grid; gap:var(--s-1); font-size:var(--t-ui); }
+.sheet__options div{ display:grid; grid-template-columns:1.4em 1fr; column-gap:var(--s-2); }
+.sheet__options dt{ font-weight:800; }
+.sheet__options dd{ font-weight:500; }
+
+.sheet__caption{
+  position:relative;
+  margin-top:var(--s-5);
+  font-family:var(--font-body); font-size:var(--t-small); font-style:italic;
+  color:var(--slate);
+}

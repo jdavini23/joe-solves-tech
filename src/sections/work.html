@@ -1,117 +1,52 @@
 <!-- ====================== WORK ======================
-       Cards 01-03 are working demos for a made-up cleaning company.
-       The printer card is a real job, described without naming the client.
-       A real before-and-after stays commented out until one exists.
+       The three demos are working builds for a made-up cleaning company.
+       The printer row is a real job, described without naming the client.
+       A real before-and-after joins the list when one exists.
   =================================================== -->
   <section class="section" id="work">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">Demos</p>
+    <div class="wrap split">
+      <p class="eyebrow">Demos</p>
+      <div class="split__body">
         <h2>Practice builds on a made-up cleaning company.</h2>
-        <p class="lead">
-          These three demos are not client work.
-        </p>
-      </div>
+        <p class="lead">These three demos are not client work. You can click through each one.</p>
 
-      <div class="grid">
+        <div class="jobs">
+          <article class="job">
+            <h3 class="job__title">Intake to invoice, automated</h3>
+            <dl class="ba">
+              <div class="ba__row"><dt>Before</dt><dd>Every job typed out three times: into the quote, the calendar and the invoice.</dd></div>
+              <div class="ba__row ba__row--after"><dt>After</dt><dd>The request comes in once. The quote, the job and the invoice fill themselves in.</dd></div>
+            </dl>
+            <a class="job__link" href="/demo/#intake">Try the demo</a>
+          </article>
 
-        <!-- Before-and-after slot. Uncomment when a real client example is ready.
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">Open</span>
-            <span class="badge">Client work</span>
-          </div>
-          <h3>A real site, before and after</h3>
-          <p class="card__body"></p>
-        </article>
-        -->
+          <article class="job">
+            <h3 class="job__title">The one dashboard that replaced five tabs</h3>
+            <dl class="ba">
+              <div class="ba__row"><dt>Before</dt><dd>Five tabs open just to see who owes you and what is next.</dd></div>
+              <div class="ba__row ba__row--after"><dt>After</dt><dd>One screen with today&rsquo;s leads, jobs and unpaid invoices.</dd></div>
+            </dl>
+            <a class="job__link" href="/demo/#dashboard">Try the dashboard</a>
+          </article>
 
-        <article class="card reveal" style="--d:60ms">
-          <div class="card__top">
-            <span class="card__no">01</span>
-            <span class="badge">Working demo</span>
-          </div>
-          <h3>Intake to invoice, automated</h3>
-          <dl class="ba">
-            <div class="ba__row"><dt>Before</dt><dd>Every job typed out three times: into the quote, the calendar and the invoice.</dd></div>
-            <div class="ba__row ba__row--after"><dt>After</dt><dd>The request comes in once. The quote, the job and the invoice fill themselves in.</dd></div>
-          </dl>
-          <div class="tags">
-            <span class="tag">No retyping</span>
-            <span class="tag">Quote to invoice</span>
-            <span class="tag">Ready for card payments</span>
-          </div>
-          <a class="card__link" href="/demo/#intake">
-            Try the demo
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </article>
+          <article class="job">
+            <h3 class="job__title">A quote bot that answers at 11pm</h3>
+            <dl class="ba">
+              <div class="ba__row"><dt>Before</dt><dd>Late-night enquiries wait until morning, and some go to whoever answered first.</dd></div>
+              <div class="ba__row ba__row--after"><dt>After</dt><dd>They get a price range from your own price sheet, and you wake up to a lead.</dd></div>
+            </dl>
+            <a class="job__link" href="/demo/#assistant">Try the assistant</a>
+          </article>
+        </div>
 
-        <article class="card reveal" style="--d:120ms">
-          <div class="card__top">
-            <span class="card__no">02</span>
-            <span class="badge">Working demo</span>
-          </div>
-          <h3>The one dashboard that replaced five tabs</h3>
-          <dl class="ba">
-            <div class="ba__row"><dt>Before</dt><dd>Five tabs open just to see who owes you and what is next.</dd></div>
-            <div class="ba__row ba__row--after"><dt>After</dt><dd>One screen with today&rsquo;s leads, jobs and unpaid invoices.</dd></div>
-          </dl>
-          <div class="tags">
-            <span class="tag">Everything in one place</span>
-            <span class="tag">Updates as you work</span>
-            <span class="tag">Daily summary</span>
-          </div>
-          <a class="card__link" href="/demo/#dashboard">
-            Try the dashboard
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </article>
-
-        <article class="card reveal" style="--d:180ms">
-          <div class="card__top">
-            <span class="card__no">03</span>
-            <span class="badge">Working demo</span>
-          </div>
-          <h3>A quote bot that answers at 11pm</h3>
-          <dl class="ba">
-            <div class="ba__row"><dt>Before</dt><dd>Late-night enquiries wait until morning, and some go to whoever answered first.</dd></div>
-            <div class="ba__row ba__row--after"><dt>After</dt><dd>They get a price range from your own price sheet, and you wake up to a lead.</dd></div>
-          </dl>
-          <div class="tags">
-            <span class="tag">Answers after hours</span>
-            <span class="tag">Uses your price sheet</span>
-            <span class="tag">Hands you the lead</span>
-          </div>
-          <a class="card__link" href="/demo/#assistant">
-            Try the assistant
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </article>
-
-        <article class="card card--fix reveal" style="--d:240ms">
-          <div class="card__top">
-            <span class="card__no">04</span>
-            <span class="badge badge--real">Real job</span>
-          </div>
-          <h3>The printer nobody could print to</h3>
+        <article class="job job--real">
+          <p class="job__badge">A real job</p>
+          <h3 class="job__title">The printer nobody could print to</h3>
           <dl class="ba">
             <div class="ba__row"><dt>Before</dt><dd>A shared printer at a Portland coworking space that members could not print to.</dd></div>
             <div class="ba__row ba__row--after"><dt>After</dt><dd>Fixed on-site, and everyone printing again.</dd></div>
           </dl>
-          <div class="tags">
-            <span class="tag">On-site in Portland</span>
-            <span class="tag">Printers</span>
-            <span class="tag">One issue, one fix</span>
-          </div>
         </article>
-
       </div>
     </div>
   </section>

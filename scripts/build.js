@@ -13,17 +13,16 @@ const CSS_FILES = [
   "03-buttons.css",
   "04-navigation.css",
   "05-hero.css",
-  "06-section-header.css",
-  "07-work.css",
+  "06-sheet.css",
+  "07-sections.css",
+  "08-process.css",
   "09-about.css",
-  "10-contact.css",
-  "11-footer.css",
-  "13-hero-media.css",
-  "14-process.css",
-  "15-other.css",
-  "19-faq.css",
-  "22-button-motion.css",
-  "23-reveal-and-reduced-motion.css"
+  "10-other.css",
+  "11-work.css",
+  "12-faq.css",
+  "13-contact.css",
+  "14-footer.css",
+  "15-motion.css"
 ];
 
 function isInside(file, directory) {

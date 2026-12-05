@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Contact: the one carbon band on the page
+   ========================================================================== */
+#contact{
+  border-top:0;
+  background:var(--carbon);
+  color:var(--on-carbon);
+}
+#contact .eyebrow{ color:var(--canary); }
+.contact h2{ font-size:var(--t-display); line-height:0.94; }
+.contact > p:not(.contact__alt){ margin-top:var(--s-4); max-width:30em; font-size:var(--t-lead); line-height:1.5; }
+.contact .btn{ margin-top:var(--s-6); }
+.contact :focus-visible{ outline-color:var(--canary); }
+.contact__alt{
+  margin-top:var(--s-4);
+  display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s-2);
+  font-family:var(--font-display); font-size:var(--t-ui);
+  color:var(--on-carbon-muted);
+}
+.contact__alt a{
+  display:inline-flex; align-items:center; min-height:44px;
+  color:var(--on-carbon);
+  text-decoration:underline; text-underline-offset:4px;
+}
+@media (max-width:479px){
+  .contact .btn{ width:100%; }
+}

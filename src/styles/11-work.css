@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Demos: three working builds side by side, then the one real job.
+   ========================================================================== */
+.jobs{
+  display:grid;
+  margin-top:var(--s-6);
+  border-top:2px solid var(--carbon);
+}
+@media (min-width:900px){ .jobs{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+.job{ display:flex; flex-direction:column; padding-block:var(--s-5); }
+.jobs .job + .job{ border-top:1px solid var(--rule); }
+@media (min-width:900px){
+  .jobs .job{ padding-right:var(--s-5); }
+  .jobs .job + .job{ border-top:0; border-left:1px solid var(--rule); padding-left:var(--s-5); }
+}
+
+.ba{ margin-top:var(--s-3); display:grid; gap:var(--s-3); }
+.ba__row{ display:grid; gap:2px; }
+.ba dt{ font-family:var(--font-display); font-size:var(--t-small); font-weight:700; color:var(--slate); }
+.ba dd{ font-size:var(--t-ui); line-height:1.5; }
+.ba__row--after dt{ color:var(--pen); }
+
+.job__link{
+  align-self:flex-start;
+  display:inline-flex; align-items:center; min-height:44px;
+  margin-top:auto; padding-top:var(--s-4);
+  font-family:var(--font-display); font-size:var(--t-ui); font-weight:700;
+  color:var(--pen);
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;
+}
+.job__link:hover{ text-decoration-thickness:2px; }
+
+/* the real job: set apart on canary, the colour of the work order */
+.job--real{
+  margin-top:var(--s-6);
+  padding:var(--s-5);
+  background:var(--canary);
+  border-radius:2px;
+}
+@media (min-width:700px){
+  .job--real{ padding:var(--s-6); }
+  .job--real .ba{ grid-template-columns:1fr 1fr; gap:var(--s-6); }
+}
+.job__badge{
+  font-family:var(--font-display); font-size:var(--t-small); font-weight:700;
+  margin-bottom:var(--s-2);
+}
+.job--real .ba dt,.job--real .ba__row--after dt{ color:var(--carbon); }

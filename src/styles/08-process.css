@@ -1,0 +1,40 @@
+/* ==========================================================================
+   How it works: a real sequence, so the steps carry numbers.
+   ========================================================================== */
+.steps{
+  display:grid;
+  margin-top:var(--s-6);
+  border-top:2px solid var(--carbon);
+}
+@media (min-width:760px){ .steps{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+.step{ padding-block:var(--s-5); }
+.step + .step{ border-top:1px solid var(--rule); }
+@media (min-width:760px){
+  .step{ padding:var(--s-5) var(--s-5) 0 0; }
+  .step + .step{ border-top:0; border-left:1px solid var(--rule); padding-left:var(--s-5); }
+}
+
+.step__no{
+  font-family:var(--font-display); font-size:var(--t-h2); font-weight:800; font-stretch:82%;
+  line-height:1; color:var(--pen);
+}
+.step h3{ margin-top:var(--s-3); }
+.step > p:not(.step__no){ margin-top:var(--s-1); color:var(--slate); }
+.step__list{ margin-top:var(--s-3); display:grid; gap:var(--s-1); }
+.step__list li{
+  position:relative; padding-left:var(--s-4);
+  font-size:var(--t-ui); line-height:1.45;
+}
+.step__list li::before{
+  content:""; position:absolute; left:0; top:0.62em;
+  width:8px; height:2px; background:var(--carbon);
+}
+
+.steps__note{
+  margin-top:var(--s-6);
+  padding-left:var(--s-4);
+  border-left:3px solid var(--canary-deep);
+  font-family:var(--font-display); font-size:var(--t-h3); font-weight:700; font-stretch:90%;
+  line-height:1.3;
+}

@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer{
+  padding-block:var(--s-5);
+  background:var(--carbon);
+  border-top:1px solid rgba(241,242,236,0.16);
+}
+.footer .meta{ color:var(--on-carbon-muted); }
+.footer__inner{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:var(--s-3) var(--s-5);
+}
+.footer__links{ display:flex; flex-wrap:wrap; gap:0 var(--s-4); }
+.footer__links a{
+  display:inline-flex; align-items:center; min-height:44px;
+  text-decoration:none;
+}
+.footer__links a:hover{ color:var(--on-carbon); }
+.footer :focus-visible{ outline-color:var(--canary); }

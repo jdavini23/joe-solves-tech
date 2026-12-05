@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Sections: the section name sits in a narrow left column, like the field
+   labels down the side of a form. Content runs in the wide column.
+   ========================================================================== */
+.section{ padding-block:var(--s-8); border-top:1px solid var(--rule); }
+@media (min-width:810px){ .section{ padding-block:var(--s-9); } }
+
+.split{ display:grid; gap:var(--s-3); }
+@media (min-width:900px){
+  .split{ grid-template-columns:200px minmax(0,1fr); gap:var(--s-6); }
+}
+.split__body{ min-width:0; }
+.split__body > h2{ max-width:20em; }
+
+.eyebrow{
+  font-family:var(--font-display); font-size:var(--t-ui); font-weight:600;
+  color:var(--pen);
+}
+@media (min-width:900px){
+  /* align the label with the cap height of the h2 beside it */
+  .eyebrow{ padding-top:0.55em; }
+}
