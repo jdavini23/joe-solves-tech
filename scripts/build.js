@@ -17,6 +17,7 @@ const CSS_FILES = [
   "07-sections.css",
   "08-process.css",
   "09-about.css",
+  "10-check.css",
   "11-work.css",
   "12-faq.css",
   "13-contact.css",

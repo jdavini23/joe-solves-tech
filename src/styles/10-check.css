@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Free check: three numbered tests the owner can run themselves.
+   ========================================================================== */
+.checks{
+  margin-top:var(--s-6); max-width:40em;
+  counter-reset:check;
+  border-top:2px solid var(--carbon);
+}
+.checks li{
+  position:relative;
+  padding:var(--s-5) 0 var(--s-5) var(--s-7);
+  border-bottom:1px solid var(--rule);
+  counter-increment:check;
+}
+.checks li::before{
+  content:counter(check);
+  position:absolute; left:0; top:var(--s-5);
+  font-family:var(--font-display); font-size:var(--t-h2); font-weight:800; font-stretch:82%;
+  line-height:1; color:var(--pen);
+}
+.checks p{ margin-top:var(--s-1); color:var(--slate); }
+.checks__next{
+  margin-top:var(--s-6); max-width:40em;
+  padding-left:var(--s-4);
+  border-left:3px solid var(--canary-deep);
+}
+.checks__next a{ font-weight:600; white-space:nowrap; }
