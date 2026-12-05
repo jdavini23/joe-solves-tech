@@ -1,6 +1,16 @@
 /* ==========================================================================
-   Section header
+   Section headers and the two-column split
+   No labels above headings: the heading says what the section is.
    ========================================================================== */
-.head{ max-width:52ch; }
-.head h2{ margin-top:var(--space-5); }
-.head .lead{ margin-top:var(--space-6); }
+.section__title{ max-width:22ch; }
+.head{ max-width:56ch; }
+.head .lead{ margin-top:var(--s-4); }
+
+/* heading on the left, content on the right; stacks on phones */
+.split{ display:grid; gap:var(--s-7); }
+.split__head .lead{ margin-top:var(--s-4); }
+.split__head .btn{ margin-top:var(--s-7); }
+@media (min-width:900px){
+  .split{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s-9); align-items:start; }
+  .split__head{ position:sticky; top:calc(var(--nav-h) + var(--s-6)); }
+}

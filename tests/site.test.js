@@ -102,9 +102,11 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   assert.match(html, /Site Rescue/);
   assert.match(html, /\$149/);
   assert.equal((html.match(/comes off the fix/g) || []).length, 2);
-  assert.match(html, /three days/);
   const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="how"'));
-  assert.match(hero, /By email\. No sales calls\./);
+  const facts = Array.from(hero.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g), (match) => match[1] + " " + match[2]);
+  assert.deepEqual(facts, ["$149 comes off the fix", "3 days to your inbox", "Email no sales calls"]);
+  assert.match(hero, /a made-up business/);
+  assert.match(hero, /class="sheet__tag">Sample</);
   assert.match(hero, /Portland, Tigard, and Beaverton/);
   assert.match(html, /made-up cleaning company/);
   assert.match(html, /You own every account and login from day one/);
@@ -136,7 +138,8 @@ test("homepage leads with Site Rescue and an email-only process", () => {
     ["how", "about", "other", "work", "faq"]
   );
   const faq = html.slice(html.indexOf('id="faq"'), html.indexOf('id="contact"'));
-  assert.match(faq, /<p class="eyebrow">Questions<\/p>/);
+  assert.match(faq, /The things people ask me first/);
+  assert.doesNotMatch(html, /class="eyebrow"/);
   assert.deepEqual(
     Array.from(faq.matchAll(/<summary>\s*([^<\n]+)/g), (match) => match[1].trim()),
     [
@@ -195,8 +198,6 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const css = fs.readFileSync(path.join(DIST, "assets", "site.css"), "utf8");
   assert.doesNotMatch(css, /\.brand__word\{\s*display:\s*none/);
   assert.doesNotMatch(css, /\.tier__price|\.tiers\{|\.fixit\{|\.pricing__cta|\.tick /);
-  const reveals = fs.readFileSync(path.join(DIST, "assets", "js", "reveals.js"), "utf8");
-  assert.doesNotMatch(reveals, /\.tier/);
   const how = html.slice(html.indexOf('id="how"'), html.indexOf('id="about"'));
   assert.match(how, /Email the website/);
   assert.match(how, /under five minutes/);
@@ -210,7 +211,8 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   assert.doesNotMatch(how, /three days/);
   assert.doesNotMatch(how, /by email/i);
   assert.doesNotMatch(how, /\[placeholder/);
-  const steps = [...how.matchAll(/<article class="step[\s\S]*?<\/article>/g)].map((match) => match[0]);
+  assert.match(how, /<ol class="steps">/, "The steps are a sequence and stay an ordered list");
+  const steps = [...how.matchAll(/<li class="step">[\s\S]*?<\/ul>\s*<\/li>/g)].map((match) => match[0]);
   assert.equal(steps.length, 3);
   for (const step of steps) {
     const bullets = step.match(/<li>/g) || [];
