@@ -119,7 +119,7 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const dollars = html.match(/\$\d[\d,]*/g) || [];
   assert.ok(dollars.includes("$149"));
   for (const amount of dollars) assert.equal(amount, "$149", "Unexpected price " + amount);
-  const sectionIds = ["check", "how", "about", "work", "faq", "contact"];
+  const sectionIds = ["check", "how", "about", "faq", "work", "contact"];
   const check = html.slice(html.indexOf('id="check"'), html.indexOf('id="how"'));
   assert.match(check, /Three things to check on your site tonight/);
   assert.equal((check.match(/<li>/g) || []).length, 3);
@@ -136,15 +136,15 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
   assert.deepEqual(
     Array.from(header.matchAll(/href="#([^"]+)"/g), (match) => match[1]),
-    ["top", "how", "work", "faq"]
+    ["top", "how", "faq", "work"]
   );
   assert.match(header, />Email me</);
   const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
   assert.deepEqual(
     Array.from(footer.matchAll(/href="#([^"]+)"/g), (match) => match[1]),
-    ["how", "about", "work", "faq"]
+    ["how", "about", "faq", "work"]
   );
-  const faq = html.slice(html.indexOf('id="faq"'), html.indexOf('id="contact"'));
+  const faq = html.slice(html.indexOf('id="faq"'), html.indexOf('id="work"'));
   assert.match(faq, /<p class="eyebrow">Questions<\/p>/);
   assert.deepEqual(
     Array.from(faq.matchAll(/<summary>\s*([^<\n]+)/g), (match) => match[1].trim()),
