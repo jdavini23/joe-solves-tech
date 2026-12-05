@@ -1,9 +1,0 @@
-/* ==========================================================================
-   Other work: a short list, not a price table
-   ========================================================================== */
-.other-list{ margin-top:var(--s-6); max-width:40em; }
-.other-list li{ padding-block:var(--s-4); border-top:1px solid var(--rule); }
-.other-list li:first-child{ border-top:2px solid var(--carbon); }
-.other-list li:last-child{ border-bottom:1px solid var(--rule); }
-.other-list strong{ font-family:var(--font-display); font-weight:700; font-stretch:90%; }
-.other__cta{ margin-top:var(--s-6); }
