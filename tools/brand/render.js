@@ -1,6 +1,7 @@
 "use strict";
 // Renders the social card and favicon.ico from their sources:
-//   tools/brand/og.html  -> src/static/og.png
+//   tools/brand/og.html      -> src/static/og.png       (homepage)
+//   tools/brand/og-demo.html -> src/static/og-demo.png  (/demo/)
 //   src/static/favicon.svg -> src/static/favicon.ico (32x32, PNG inside ICO)
 // Needs Playwright with Chromium available. Run: node tools/brand/render.js
 const fs = require("fs");
@@ -28,10 +29,13 @@ function icoFromPng(png, size) {
 
 (async () => {
   const browser = await chromium.launch();
-  const og = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await og.goto("file://" + path.join(__dirname, "og.html"), { waitUntil: "networkidle" });
-  await og.evaluate(() => document.fonts.ready);
-  await og.screenshot({ path: path.join(STATIC, "og.png") });
+  for (const name of ["og", "og-demo"]) {
+    const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    await card.goto("file://" + path.join(__dirname, name + ".html"), { waitUntil: "networkidle" });
+    await card.evaluate(() => document.fonts.ready);
+    await card.screenshot({ path: path.join(STATIC, name + ".png") });
+    await card.close();
+  }
 
   const icon = await browser.newPage({ viewport: { width: 32, height: 32 }, deviceScaleFactor: 1 });
   const svg = fs.readFileSync(path.join(STATIC, "favicon.svg"), "utf8");
@@ -40,5 +44,5 @@ function icoFromPng(png, size) {
   fs.writeFileSync(path.join(STATIC, "favicon.ico"), icoFromPng(png, 32));
 
   await browser.close();
-  console.log("Rendered og.png and favicon.ico");
+  console.log("Rendered og.png, og-demo.png and favicon.ico");
 })();

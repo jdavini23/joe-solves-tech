@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Source for src/static/og-demo.png (1200x630), the /demo/ social card.
+     Regenerate with: node tools/brand/render.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F1F2EC; --sheet:#FBFBF8; --carbon:#17213A; --canary:#F6DE6A; --pen:#2443C9; --margin:#C8402F; --slate:#535B6E; --rule:rgba(23,33,58,.16); }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:1200px; height:630px; overflow:hidden; }
+  body{ background:var(--paper); color:var(--carbon); font-family:Archivo,sans-serif; position:relative; }
+
+  .copy{ position:absolute; left:72px; top:64px; width:560px; }
+  .brand{ display:flex; align-items:center; gap:12px; font-size:26px; font-weight:800; font-stretch:82%; }
+  .mark{ width:40px; height:40px; border-radius:5px; background:var(--canary); display:grid; place-items:center; }
+  h1{ margin-top:56px; font-size:92px; line-height:0.92; font-weight:800; font-stretch:80%; letter-spacing:-0.015em; }
+  .sub{ position:absolute; left:72px; bottom:56px; width:540px; font-size:25px; line-height:1.3; font-weight:500; color:var(--slate); }
+  .sub b{ color:var(--carbon); font-weight:700; }
+
+  /* the automation log from Demo 1, as a sheet */
+  .log{ position:absolute; left:700px; top:70px; width:440px; z-index:1;
+    background:var(--sheet); border:1px solid var(--rule); border-radius:4px;
+    padding:30px 32px 34px;
+    box-shadow:0 2px 4px rgba(23,33,58,.08),0 26px 50px -24px rgba(23,33,58,.4); }
+  .log__head{ display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:14px; border-bottom:3px solid var(--carbon); }
+  .kicker{ font-size:17px; font-weight:600; color:var(--pen); }
+  .log h2{ margin-top:4px; font-size:32px; font-weight:800; font-stretch:82%; line-height:1; }
+  .chip{ background:var(--canary); font-size:15px; font-weight:700; padding:5px 9px; border-radius:4px; }
+  ol{ list-style:none; margin-top:20px; display:grid; gap:16px; }
+  li{ position:relative; padding-left:36px; font-size:21px; line-height:1.25; font-weight:500; }
+  li::before{ content:""; position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:3px; background:var(--pen); }
+  li::after{ content:""; position:absolute; left:7px; top:5px; width:5px; height:10px; border:solid #fff; border-width:0 3px 3px 0; transform:rotate(45deg); }
+  li span{ display:block; font-size:16px; font-weight:600; color:var(--slate); }
+
+  /* the price sheet from Demo 3, tucked under the log */
+  .price{ position:absolute; left:905px; top:430px; width:270px; height:230px; z-index:0;
+    background:var(--canary); transform:rotate(3deg); border-radius:2px;
+    background-image:linear-gradient(90deg,transparent 18px,var(--margin) 18px,var(--margin) 19px,transparent 19px);
+    padding:46px 18px 0 34px; box-shadow:0 18px 36px -18px rgba(23,33,58,.45);
+    font-size:17px; line-height:1.55; }
+  .price b{ display:block; font-weight:800; margin-bottom:4px; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 16 16"><path fill="#17213A" d="M9.6 1.4 3.1 9.1a.5.5 0 0 0 .38.82H7.1l-.7 4.78a.5.5 0 0 0 .89.38l6.5-7.7a.5.5 0 0 0-.38-.82H9.79l.7-4.78a.5.5 0 0 0-.89-.38Z"/></svg></span>
+      Joe Solves Tech
+    </div>
+    <h1>Three working demos you can click through.</h1>
+  </div>
+  <p class="sub"><b>Intake to invoice, an owner dashboard, and an 11pm quote bot,</b> built for a made-up cleaning company.</p>
+
+  <div class="log">
+    <div class="log__head">
+      <div><p class="kicker">Behind the scenes</p><h2>Automation log</h2></div>
+      <span class="chip">Demo mode</span>
+    </div>
+    <ol>
+      <li>Created the lead<span>From one web request</span></li>
+      <li>Calculated the quote<span>From the approved price sheet</span></li>
+      <li>Booked the job<span>Same customer record</span></li>
+      <li>Sent the invoice<span>Nothing typed twice</span></li>
+    </ol>
+  </div>
+
+  <div class="price"><b>Approved price sheet</b>Standard from $110<br>Deep clean × 1.55<br>Move-out × 1.8</div>
+</body>
+</html>
