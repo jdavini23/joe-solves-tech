@@ -1,0 +1,23 @@
+/* ==========================================================================
+   FAQ: <details>, so it works with zero JS
+   ========================================================================== */
+.faq{ margin-top:var(--s-6); max-width:44em; border-top:2px solid var(--carbon); }
+.faq details{ border-bottom:1px solid var(--rule); }
+.faq summary{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--s-4);
+  min-height:44px; padding-block:var(--s-4);
+  font-family:var(--font-display); font-size:var(--t-h3); font-weight:700; font-stretch:90%;
+  line-height:1.3;
+  cursor:pointer; list-style:none;
+  transition:color var(--t);
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary:hover{ color:var(--pen); }
+.faq__sign{
+  flex:none; width:28px; height:28px;
+  display:grid; place-items:center;
+  color:var(--pen);
+  transition:transform var(--t);
+}
+.faq details[open] .faq__sign{ transform:rotate(45deg); }
+.faq__a{ padding-bottom:var(--s-5); max-width:36em; }

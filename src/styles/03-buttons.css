@@ -2,45 +2,41 @@
    Buttons
    ========================================================================== */
 .btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-3);
-  height:52px; padding-inline:var(--space-8);
-  border:0; border-radius:var(--r-full);
-  font-family:inherit; font-size:var(--t-body); font-weight:600; letter-spacing:-0.02em;
-  cursor:pointer; white-space:nowrap;
-  transition:transform var(--t), box-shadow var(--t), background-color var(--t), color var(--t);
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:52px; padding:var(--s-3) var(--s-5);
+  border:2px solid transparent; border-radius:var(--radius);
+  font-family:var(--font-display); font-size:var(--t-ui); font-weight:700; font-stretch:95%;
+  line-height:1.2; text-decoration:none; text-align:center;
+  cursor:pointer;
+  transition:background-color var(--t), color var(--t), border-color var(--t);
 }
-@media (min-width:810px){ .btn{ height:56px; padding-inline:36px; } }
-
-/* light pill — reads forward on the gradient */
-.btn--light{ background:var(--bg); color:var(--button-ink); box-shadow:var(--shadow-float); }
- /* the one CTA on a light ground: same label as the hero, accent fill */
-.btn--primary{ background:var(--accent-fill); color:var(--on-dark); box-shadow:var(--shadow-float); }
-.btn:hover{ transform:translateY(-1px); }
-.btn--light:hover{ box-shadow:var(--shadow-float),0 0 0 1px rgba(0,0,0,0.04); }
-.btn:active{ transform:translateY(0); }
+.btn--primary{ background:var(--pen); color:#fff; }
+.btn--primary:hover{ background:var(--pen-deep); }
+.btn--quiet{ border-color:var(--carbon); color:var(--carbon); }
+.btn--quiet:hover{ background:var(--carbon); color:var(--paper); }
+.btn--canary{ background:var(--canary); color:var(--carbon); }
+.btn--canary:hover{ background:var(--canary-deep); }
+.btn--small{ min-height:44px; padding-block:var(--s-2); padding-inline:var(--s-4); }
 
 /* Copy-email: the fallback for visitors whose browser has no mail app.
-   Text-weight, so it never competes with the pill it sits beside. */
+   Text-weight, so it never competes with the button beside it. */
 .copy-email{
   display:inline-flex; align-items:center; justify-content:center;
-  min-height:44px; padding-inline:var(--space-4);
+  min-height:44px; padding-inline:var(--s-2);
   border:0; background:none; cursor:pointer;
-  font-family:inherit; font-size:var(--t-label); font-weight:500; letter-spacing:-0.02em;
-  color:var(--on-dark);
-  text-decoration:underline; text-decoration-color:rgba(255,255,255,0.5);
-  text-underline-offset:3px;
+  font-family:var(--font-display); font-size:var(--t-ui); font-weight:500;
+  color:var(--pen);
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;
 }
-.copy-email:hover{ text-decoration-color:currentColor; }
+.copy-email:hover{ text-decoration-thickness:2px; }
 .copy-email[hidden]{ display:none; }
 .copy-email.is-copied{ text-decoration:none; }
 .copy-email--chip{
-  min-height:32px; margin-left:var(--space-3); padding-inline:var(--space-5);
-  border-radius:var(--r-full);
-  background:rgba(255,255,255,0.16);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.34);
-  text-decoration:none;
+  min-height:36px; margin-left:var(--s-2); padding-inline:var(--s-3);
+  border:1px solid var(--on-carbon-muted); border-radius:var(--radius);
+  color:var(--on-carbon); text-decoration:none;
 }
-.copy-email--chip:hover{ background:rgba(255,255,255,0.24); }
+.copy-email--chip:hover{ border-color:var(--on-carbon); }
 .copy-email__status{
   position:absolute; width:1px; height:1px; overflow:hidden;
   clip:rect(0 0 0 0); white-space:nowrap;

@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Motion: the pen loop on the sample sheet is the only unprompted
+   movement on the page. Reduced motion shows it already drawn.
+   ========================================================================== */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .sheet__circle path{ animation:none !important; stroke-dashoffset:0; }
+  *,*::before,*::after{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
+}

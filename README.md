@@ -78,7 +78,7 @@ analytics requests.
 
 ## Status
 
-Early. The three project cards are labelled example builds rather than client
+Early. The three demos are labelled example builds rather than client
 work, and the reviews section remains an intentional empty state until there
 is something real to publish. Site Rescue is $149. The other jobs are listed
 without prices.

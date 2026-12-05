@@ -195,8 +195,6 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const css = fs.readFileSync(path.join(DIST, "assets", "site.css"), "utf8");
   assert.doesNotMatch(css, /\.brand__word\{\s*display:\s*none/);
   assert.doesNotMatch(css, /\.tier__price|\.tiers\{|\.fixit\{|\.pricing__cta|\.tick /);
-  const reveals = fs.readFileSync(path.join(DIST, "assets", "js", "reveals.js"), "utf8");
-  assert.doesNotMatch(reveals, /\.tier/);
   const how = html.slice(html.indexOf('id="how"'), html.indexOf('id="about"'));
   assert.match(how, /Email the website/);
   assert.match(how, /under five minutes/);
