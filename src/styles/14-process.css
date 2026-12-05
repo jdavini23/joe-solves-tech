@@ -1,52 +1,22 @@
 /* ==========================================================================
-   How it works — bobbing icons
+   How it works: a real sequence, so big step numbers on a heavy rule
    ========================================================================== */
-.steps{
-  display:grid; gap:var(--space-8);
-  margin-top:var(--space-9);
-  counter-reset:step;
+.steps{ margin-top:var(--s-8); display:grid; gap:var(--s-7); counter-reset:step; }
+@media (min-width:900px){ .steps{ grid-template-columns:repeat(3,1fr); gap:var(--s-8); } }
+
+.step{ padding-top:var(--s-4); border-top:2px solid var(--fir); counter-increment:step; }
+.step::before{
+  content:counter(step); display:block;
+  font-size:3.5rem; font-weight:850; line-height:1; letter-spacing:-0.03em;
+  font-variation-settings:"wdth" 125;
 }
-@media (min-width:760px){ .steps{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-8); } }
-.step{
-  background:var(--surface);
-  border-radius:var(--r-2xl);
-  padding:var(--space-7);
-  box-shadow:var(--shadow-raised);
-  transition:transform var(--t), box-shadow var(--t);
-}
-.step:hover{ transform:translateY(-4px); box-shadow:inset 0 1px 0 #FFF,0 0 0 1px rgba(0,0,0,0.12),var(--shadow-float); }
-.step__icon{
-  width:54px; height:54px;
-  display:grid; place-items:center;
-  border-radius:var(--r-lg);
-  background:var(--accent-soft); color:var(--accent);
-}
-.step__no{ margin-top:var(--space-6); font-size:var(--t-meta); font-weight:600; letter-spacing:0.08em; color:var(--accent-ink); }
-.step h3{ margin-top:var(--space-3); }
-.step p{ margin-top:var(--space-4); font-size:var(--t-body); line-height:1.5; color:var(--ink-75); text-wrap:pretty; }
-.step__list{ margin-top:var(--space-5); display:grid; gap:var(--space-3); }
-.step__list li{
-  position:relative;
-  padding-left:var(--space-5);
-  font-size:var(--t-label);
-  line-height:1.4;
-  color:var(--ink-75);
-}
+.step h3{ margin-top:var(--s-4); font-size:var(--t-lead); line-height:1.25; font-variation-settings:"wdth" 110; }
+.step > p{ margin-top:var(--s-1); color:var(--slate); }
+.step__list{ margin-top:var(--s-4); display:grid; gap:var(--s-2); font-size:var(--t-small); }
+.step__list li{ padding-left:var(--s-5); position:relative; }
 .step__list li::before{
-  content:"";
-  position:absolute; left:0; top:0.45em;
-  width:6px; height:6px; border-radius:50%;
-  background:var(--accent);
+  content:""; position:absolute; left:0; top:0.7em;
+  width:10px; height:2px; background:var(--fir);
 }
-.steps__note{
-  margin-top:var(--space-8);
-  display:inline-block;
-  max-width:36em;
-  padding:var(--space-4) var(--space-6);
-  border-radius:var(--r-lg);
-  background:var(--accent-soft);
-  color:var(--accent-ink);
-  font-size:var(--t-body);
-  font-weight:600;
-  line-height:1.4;
-}
+
+.steps__note{ margin-top:var(--s-8); font-size:var(--t-lead); font-weight:700; }

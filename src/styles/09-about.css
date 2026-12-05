@@ -1,26 +1,24 @@
 /* ==========================================================================
-   About
+   About: the photo gets its full size here, beside the story
    ========================================================================== */
-.about{
-  display:grid; gap:var(--space-8);
-  align-items:start;
-}
+.about{ display:grid; gap:var(--s-8); align-items:start; }
 @media (min-width:900px){
-  .about{ grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:var(--space-9); }
+  .about{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s-9); }
 }
-.about p{ margin-top:var(--space-6); color:var(--ink-75); }
-.about p + p{ margin-top:var(--space-5); }
+.about__photo{
+  aspect-ratio:4/5; max-width:420px; overflow:hidden;
+  border-radius:var(--r-paper);
+  background:var(--mist);
+}
+.about__photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
 
-.facts{
-  background:var(--surface);
-  border-radius:var(--r-2xl);
-  padding:var(--space-7);
-  box-shadow:var(--shadow-raised);
-}
+.about__copy p{ margin-top:var(--s-4); max-width:60ch; }
+.about__copy .section__title{ margin-bottom:var(--s-2); }
+
+.facts{ margin-top:var(--s-7); border-top:2px solid var(--fir); max-width:60ch; }
 .facts__row{
-  display:flex; align-items:baseline; justify-content:space-between; gap:var(--space-6);
-  padding-block:var(--space-5);
+  display:grid; grid-template-columns:8rem 1fr; gap:var(--s-4);
+  padding-block:var(--s-3); border-bottom:1px solid var(--rule);
 }
-.facts__row + .facts__row{ border-top:1px solid var(--ink-10); }
-.facts__k{ font-size:var(--t-label); font-weight:500; color:var(--ink-60); }
-.facts__v{ font-size:var(--t-body); font-weight:600; color:var(--ink); text-align:right; }
+.facts dt{ color:var(--slate); font-size:var(--t-small); }
+.facts dd{ font-weight:600; }
