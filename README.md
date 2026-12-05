@@ -38,7 +38,7 @@ the local sandbox later without rebuilding the interface.
 | `src/scripts/` | Native ES modules for progressive enhancements |
 | `scripts/` | Dependency-free build and local development server |
 | `tools/compare/` | Development-only before/after viewer and old snapshot |
-| `tools/brand/` | Sources for `og.png` and `favicon.ico`; run `node tools/brand/render.js` (needs Playwright) |
+| `tools/brand/` | Sources for `og.png`, `og-demo.png` and `favicon.ico`; run `node tools/brand/render.js` (needs Playwright) |
 | `dist/` | Generated deployment output; intentionally ignored by Git |
 
 ## Design and resilience constraints
