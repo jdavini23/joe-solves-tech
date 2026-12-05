@@ -97,7 +97,7 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   build();
   const html = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
   const h1 = html.match(/<h1[\s\S]*?<\/h1>/)[0].replace(/<[^>]+>/g, "");
-  assert.match(h1, /Find out what your website is costing you/);
+  assert.match(h1, /Site Rescue finds the website problems losing you customers/);
   assert.doesNotMatch(h1, /underperforming/);
   assert.match(html, /Site Rescue/);
   assert.match(html, /\$149/);
@@ -119,7 +119,8 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const dollars = html.match(/\$\d[\d,]*/g) || [];
   assert.ok(dollars.includes("$149"));
   for (const amount of dollars) assert.equal(amount, "$149", "Unexpected price " + amount);
-  const sectionIds = ["how", "about", "other", "work", "faq", "contact"];
+  const sectionIds = ["how", "about", "work", "faq", "contact"];
+  assert.doesNotMatch(html, /id="other"/);
   const sectionAt = sectionIds.map((id) => html.indexOf('id="' + id + '"'));
   sectionIds.forEach((id, index) => {
     assert.ok(sectionAt[index] > (sectionAt[index - 1] || 0), id + " is out of page order");
@@ -127,13 +128,13 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
   assert.deepEqual(
     Array.from(header.matchAll(/href="#([^"]+)"/g), (match) => match[1]),
-    ["top", "other", "work", "faq"]
+    ["top", "how", "work", "faq"]
   );
   assert.match(header, />Email me</);
   const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
   assert.deepEqual(
     Array.from(footer.matchAll(/href="#([^"]+)"/g), (match) => match[1]),
-    ["how", "about", "other", "work", "faq"]
+    ["how", "about", "work", "faq"]
   );
   const faq = html.slice(html.indexOf('id="faq"'), html.indexOf('id="contact"'));
   assert.match(faq, /<p class="eyebrow">Questions<\/p>/);
@@ -157,12 +158,12 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   assert.match(faqText, /pick the site up cold/);
   assert.doesNotMatch(faq, /nine times out of ten/i);
   assert.doesNotMatch(faq, /only do automation/i);
-  const other = html.slice(html.indexOf('id="other"'), html.indexOf('id="work"'));
-  assert.match(other, /Help beyond the website/);
-  for (const service of ["Tech support", "A one-off automation", "Set up your whole workflow", "Ongoing support"]) {
-    assert.equal((other.match(new RegExp(service, "g")) || []).length, 1, service);
-  }
-  assert.doesNotMatch(other, /\$|tier__|Start here|per issue|\/mo/);
+  assert.match(footer, /Also: tech support, Wi-Fi, new laptops, and automations/);
+  assert.match(footer, /subject=Other%20work/);
+  assert.doesNotMatch(footer, /\$/);
+  assert.equal((html.match(/Every problem comes with a price tag/g) || []).length, 4);
+  const caption = html.match(/<figcaption[\s\S]*?<\/figcaption>/)[0];
+  assert.match(caption, /What \$149 gets you/);
   assert.doesNotMatch(html, />Pricing</);
   const mailtos = Array.from(html.matchAll(/href="(mailto:[^"]+)"/g), (match) => match[1]);
   const copyButtons = Array.from(html.matchAll(/<button[^>]*data-copy-email="([^"]+)"[^>]*>/g));

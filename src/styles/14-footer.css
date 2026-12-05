@@ -18,3 +18,5 @@
 }
 .footer__links a:hover{ color:var(--on-carbon); }
 .footer :focus-visible{ outline-color:var(--canary); }
+.footer__also{ flex-basis:100%; }
+.footer__also a{ color:var(--on-carbon); }
