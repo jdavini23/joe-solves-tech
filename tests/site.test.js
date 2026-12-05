@@ -119,7 +119,15 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   const dollars = html.match(/\$\d[\d,]*/g) || [];
   assert.ok(dollars.includes("$149"));
   for (const amount of dollars) assert.equal(amount, "$149", "Unexpected price " + amount);
-  const sectionIds = ["how", "about", "work", "faq", "contact"];
+  const sectionIds = ["check", "how", "about", "work", "faq", "contact"];
+  const check = html.slice(html.indexOf('id="check"'), html.indexOf('id="how"'));
+  assert.match(check, /Three things to check on your site tonight/);
+  assert.equal((check.match(/<li>/g) || []).length, 3);
+  for (const task of ["Send yourself a quote request", "Find your phone number on your phone", "Look yourself up on Google"]) {
+    assert.match(check, new RegExp(task), task);
+  }
+  assert.match(check, /href="#contact"/);
+  assert.doesNotMatch(check, /mailto:/);
   assert.doesNotMatch(html, /id="other"/);
   const sectionAt = sectionIds.map((id) => html.indexOf('id="' + id + '"'));
   sectionIds.forEach((id, index) => {
