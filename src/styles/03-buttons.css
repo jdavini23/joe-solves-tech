@@ -18,3 +18,30 @@
 .btn:hover{ transform:translateY(-1px); }
 .btn--light:hover{ box-shadow:var(--shadow-float),0 0 0 1px rgba(0,0,0,0.04); }
 .btn:active{ transform:translateY(0); }
+
+/* Copy-email: the fallback for visitors whose browser has no mail app.
+   Text-weight, so it never competes with the pill it sits beside. */
+.copy-email{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding-inline:var(--space-4);
+  border:0; background:none; cursor:pointer;
+  font-family:inherit; font-size:var(--t-label); font-weight:500; letter-spacing:-0.02em;
+  color:var(--on-dark);
+  text-decoration:underline; text-decoration-color:rgba(255,255,255,0.5);
+  text-underline-offset:3px;
+}
+.copy-email:hover{ text-decoration-color:currentColor; }
+.copy-email[hidden]{ display:none; }
+.copy-email.is-copied{ text-decoration:none; }
+.copy-email--chip{
+  min-height:32px; margin-left:var(--space-3); padding-inline:var(--space-5);
+  border-radius:var(--r-full);
+  background:rgba(255,255,255,0.16);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.34);
+  text-decoration:none;
+}
+.copy-email--chip:hover{ background:rgba(255,255,255,0.24); }
+.copy-email__status{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
+}

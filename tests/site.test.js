@@ -97,14 +97,15 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   build();
   const html = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
   const h1 = html.match(/<h1[\s\S]*?<\/h1>/)[0].replace(/<[^>]+>/g, "");
-  assert.match(h1, /I fix small business websites/);
+  assert.match(h1, /Find out what your website is costing you/);
   assert.doesNotMatch(h1, /underperforming/);
   assert.match(html, /Site Rescue/);
   assert.match(html, /\$149/);
   assert.equal((html.match(/comes off the fix/g) || []).length, 2);
   assert.match(html, /three days/);
-  assert.match(html, /Handled entirely by email/);
-  assert.match(html, /No sales calls/);
+  const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="how"'));
+  assert.match(hero, /By email\. No sales calls\./);
+  assert.match(hero, /Portland, Tigard, and Beaverton/);
   assert.match(html, /made-up cleaning company/);
   assert.match(html, /You own every account and login from day one/);
   assert.doesNotMatch(html, /\[placeholder/);
@@ -164,6 +165,12 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   assert.doesNotMatch(other, /\$|tier__|Start here|per issue|\/mo/);
   assert.doesNotMatch(html, />Pricing</);
   const mailtos = Array.from(html.matchAll(/href="(mailto:[^"]+)"/g), (match) => match[1]);
+  const copyButtons = Array.from(html.matchAll(/<button[^>]*data-copy-email="([^"]+)"[^>]*>/g));
+  assert.equal(copyButtons.length, 2, "Hero and contact each offer a copy-email fallback");
+  for (const [tag, address] of copyButtons) {
+    assert.equal(address, mailtos[0].slice("mailto:".length).split("?")[0]);
+    assert.match(tag, /\shidden(\s|>)/, "Copy buttons stay hidden until the clipboard API is confirmed");
+  }
   assert.ok(mailtos.length >= 4, "Expected the Site Rescue mailtos and the plain address");
   let rescueSubjects = 0;
   let otherSubjects = 0;
