@@ -47,6 +47,7 @@ export function initIntake(navigate) {
     log(`Created lead ${record.id} for ${escapeHTML(record.name)}.`);
     log(`Calculated ${SERVICES[record.service].label.toLowerCase()} from the approved price sheet.`);
     log(`Generated a ${currency(record.amount)} quote using the same customer record.`);
+    log(`Texted the owner: "New request from ${escapeHTML(record.name)}, ${record.bedrooms} bed, ${record.bathrooms} bath, ${currency(record.amount)} quote." Simulated in this demo.`, "Text");
     render(record);
     resultScroll();
   });

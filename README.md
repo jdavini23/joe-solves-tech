@@ -21,9 +21,11 @@ development server is running. It compares the preserved original design with
 the latest generated site.
 
 The public working demos are available at http://localhost:8000/demo/. They use
-a fictional home-cleaning company and browser-local synthetic data, so visitors
-can safely complete the intake-to-invoice flow, update the owner dashboard, and
-use the guarded estimate assistant. The modules under `src/static/demo/js/`
+Rosebud Cleaning, the same fictional company as the homepage's sample
+diagnostic, and browser-local synthetic data, so visitors can safely complete
+the intake-to-invoice flow, see the owner dashboard update, and use the
+scripted after-hours estimate form. The homepage links the intake flow and the
+estimate form, each labelled with the diagnostic finding it fixes. The modules under `src/static/demo/js/`
 separate pricing, data storage, and each experience so real services can replace
 the local sandbox later without rebuilding the interface.
 
@@ -79,7 +81,7 @@ analytics requests.
 
 ## Status
 
-Early. The three demos are labelled example builds rather than client
+Early. The demos are labelled example builds rather than client
 work, and the reviews section remains an intentional empty state until there
 is something real to publish. Site Rescue is $149. The other jobs are listed
 without prices.

@@ -1,18 +1,37 @@
 /* ==========================================================================
-   Demos: three working builds side by side, then the one real job.
+   Demos: two working builds side by side, then the one real job.
    ========================================================================== */
 .jobs{
   display:grid;
   margin-top:var(--s-6);
   border-top:2px solid var(--carbon);
 }
-@media (min-width:900px){ .jobs{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:900px){ .jobs{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 .job{ display:flex; flex-direction:column; padding-block:var(--s-5); }
 .jobs .job + .job{ border-top:1px solid var(--rule); }
 @media (min-width:900px){
   .jobs .job{ padding-right:var(--s-5); }
   .jobs .job + .job{ border-top:0; border-left:1px solid var(--rule); padding-left:var(--s-5); }
+}
+
+.work__note{
+  margin-top:var(--s-3);
+  font-size:var(--t-small);
+  color:var(--slate);
+}
+
+/* which finding from the hero's sample diagnostic this demo fixes */
+.job__fixes{
+  margin-bottom:var(--s-2);
+  font-size:var(--t-small);
+  line-height:1.45;
+  color:var(--slate);
+}
+.job__fixes span{
+  display:block;
+  font-family:var(--font-display); font-weight:700;
+  color:var(--pen);
 }
 
 .ba{ margin-top:var(--s-3); display:grid; gap:var(--s-3); }
