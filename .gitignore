@@ -13,6 +13,7 @@
 !scripts/**
 !tests/**
 !tools/compare/**
+!tools/brand/**
 !.claude/launch.json
 
 # Generated locally and by Vercel; never commit build output.

@@ -18,7 +18,7 @@
   <title>Northstar Home Cleaning · Working demos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/demo/demo.css">
 </head>
 <body>
@@ -26,14 +26,14 @@
     <div class="shell demo-header__inner">
       <a class="demo-brand" href="/demo/#intake" aria-label="Northstar Home Cleaning demos">
         <span class="demo-brand__mark" aria-hidden="true">✦</span>
-        <span><strong>Northstar</strong><small>Home Cleaning · Demo company</small></span>
+        <span><strong>Northstar</strong><small>Home Cleaning, a demo company</small></span>
       </a>
       <nav class="demo-nav" aria-label="Working demos">
         <a href="#intake" data-view-link="intake">Intake</a>
         <a href="#dashboard" data-view-link="dashboard">Dashboard</a>
         <a href="#assistant" data-view-link="assistant">Assistant</a>
       </nav>
-      <a class="back-link" href="/">Portfolio ↗</a>
+      <a class="back-link" href="/">Back to Joe Solves Tech</a>
     </div>
   </header>
 
@@ -48,7 +48,7 @@
     <section class="view" id="intake" data-view="intake" aria-labelledby="intake-title">
       <div class="view-heading">
         <div>
-          <p class="eyebrow">Build 01 · Intake to invoice</p>
+          <p class="eyebrow">Demo 1: Intake to invoice</p>
           <h1 id="intake-title">One request. No retyping.</h1>
           <p>Submit a cleaning request, then move it through a complete quote-to-invoice workflow.</p>
         </div>
@@ -101,7 +101,7 @@
 
     <section class="view" id="dashboard" data-view="dashboard" aria-labelledby="dashboard-title" hidden>
       <div class="view-heading">
-        <div><p class="eyebrow">Build 02 · Owner dashboard</p><h1 id="dashboard-title">The morning view.</h1><p>Everything that needs attention, based on the same records used by the other demos.</p></div>
+        <div><p class="eyebrow">Demo 2: Owner dashboard</p><h1 id="dashboard-title">The morning view.</h1><p>Everything that needs attention, based on the same records used by the other demos.</p></div>
         <button class="button button--secondary" type="button" id="copy-summary">Copy daily summary</button>
       </div>
       <div class="metric-grid" id="metric-grid"></div>
@@ -114,12 +114,12 @@
 
     <section class="view" id="assistant" data-view="assistant" aria-labelledby="assistant-title" hidden>
       <div class="view-heading">
-        <div><p class="eyebrow">Build 03 · After-hours assistant</p><h1 id="assistant-title">Helpful at 11pm. Careful, too.</h1><p>The assistant follows an approved price sheet, labels estimates clearly, and creates a qualified lead.</p></div>
+        <div><p class="eyebrow">Demo 3: After-hours assistant</p><h1 id="assistant-title">Helpful at 11pm. Careful, too.</h1><p>The assistant follows an approved price sheet, labels estimates clearly, and creates a qualified lead.</p></div>
         <button class="button button--secondary" type="button" id="restart-chat">Restart conversation</button>
       </div>
       <div class="assistant-layout">
         <section class="chat-panel" aria-label="Estimate assistant">
-          <div class="chat-header"><span class="assistant-avatar">N</span><div><strong>Northstar assistant</strong><small><span class="online-dot"></span> Online · Demo</small></div></div>
+          <div class="chat-header"><span class="assistant-avatar">N</span><div><strong>Northstar assistant</strong><small><span class="online-dot"></span> Online in demo mode</small></div></div>
           <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
           <form class="chat-composer" id="chat-form"><input id="chat-input" aria-label="Your reply" autocomplete="off" placeholder="Type your answer…"><button type="submit" aria-label="Send reply">Send</button></form>
         </section>
@@ -132,7 +132,7 @@
     </section>
   </main>
 
-  <footer class="demo-footer"><div class="shell"><p>Built by <a href="/">Joe Solves Tech</a> · Fictional company and synthetic data</p></div></footer>
+  <footer class="demo-footer"><div class="shell"><p>Built by <a href="/">Joe Solves Tech</a>. Fictional company, synthetic data.</p></div></footer>
   <div class="toast" id="toast" role="status" hidden></div>
   <script type="module" src="/demo/js/main.js"></script>
 </body>
