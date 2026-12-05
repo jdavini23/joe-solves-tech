@@ -15,6 +15,7 @@
 !tools/compare/**
 !tools/brand/**
 !.claude/launch.json
+!.claude/skills/ogilvy-copywriting/**
 
 # Generated locally and by Vercel; never commit build output.
 dist/
