@@ -65,7 +65,7 @@ test("Google Analytics is enabled only with a valid measurement ID", () => {
 
 test("configured analytics is added to every public HTML page", () => {
   build({ measurementId: "G-ABC123" });
-  for (const relativePath of ["index.html", "demo/index.html"]) {
+  for (const relativePath of ["index.html", "demo/index.html", "sample/index.html"]) {
     const html = fs.readFileSync(path.join(DIST, relativePath), "utf8");
     assert.match(html, /gtag\("config", "G-ABC123"\)/, relativePath);
   }
@@ -86,7 +86,7 @@ test("development server exposes production assets and comparison tools", async 
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   context.after(() => new Promise((resolve) => server.close(resolve)));
   const { port } = server.address();
-  for (const route of ["/", "/assets/site.css", "/assets/js/main.js", "/demo/", "/demo/demo.css", "/demo/js/main.js", "/favicon.ico", "/favicon.svg", "/googlea781ebaa82a0d190.html", "/robots.txt", "/sitemap.xml", "/compare/", "/compare/before.html"]) {
+  for (const route of ["/", "/assets/site.css", "/assets/js/main.js", "/demo/", "/demo/demo.css", "/demo/js/main.js", "/sample/", "/sample/sample.css", "/favicon.ico", "/favicon.svg", "/googlea781ebaa82a0d190.html", "/robots.txt", "/sitemap.xml", "/compare/", "/compare/before.html"]) {
     const response = await fetch("http://127.0.0.1:" + port + route);
     assert.equal(response.status, 200, route);
   }
@@ -226,6 +226,27 @@ test("homepage leads with Site Rescue and an email-only process", () => {
   for (const amount of how.match(/\$[\d,]+/g) || []) assert.equal(amount, "$149", "How it works quotes " + amount);
 });
 
+test("sample diagnostic covers everything the FAQ promises", () => {
+  build();
+  const html = fs.readFileSync(path.join(DIST, "sample/index.html"), "utf8");
+  assert.match(html, /rel="stylesheet" href="\/assets\/site\.css"/);
+  assert.match(html, /made-up company/);
+  for (const heading of ["The short version", "What I looked at", "Findings, ranked by what they cost", "The fix I would do first", "Options, each at a fixed price", "Not included in any option", "If you do nothing", "What you own", "Next step"]) {
+    assert.match(html, new RegExp(heading), heading);
+  }
+  const findings = html.match(/<li class="finding[ "]/g) || [];
+  assert.ok(findings.length >= 3 && findings.length <= 5, "The FAQ promises three to five findings");
+  assert.equal((html.match(/class="finding__cost"/g) || []).length, findings.length, "Every finding says what it costs");
+  assert.equal((html.match(/<article class="option[ "]/g) || []).length, 3);
+  assert.equal((html.match(/Timeline<\/dt>/g) || []).length, 3);
+  assert.match(html, /\$149 comes off/);
+  const homepage = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+  const faq = homepage.slice(homepage.indexOf('id="faq"'), homepage.indexOf('id="work"'));
+  assert.match(faq, /href="\/sample\/"/);
+  const caption = homepage.match(/<figcaption[\s\S]*?<\/figcaption>/)[0];
+  assert.match(caption, /href="\/sample\/"/);
+});
+
 test("build publishes robots.txt and sitemap.xml", () => {
   build();
   const robots = fs.readFileSync(path.join(DIST, "robots.txt"), "utf8");
@@ -236,7 +257,8 @@ test("build publishes robots.txt and sitemap.xml", () => {
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
   assert.deepEqual(locs, [
     "https://joe-solves-tech.vercel.app/",
-    "https://joe-solves-tech.vercel.app/demo/"
+    "https://joe-solves-tech.vercel.app/demo/",
+    "https://joe-solves-tech.vercel.app/sample/"
   ]);
 });
 

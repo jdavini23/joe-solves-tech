@@ -20,6 +20,11 @@ The comparison viewer is available at http://localhost:8000/compare/ while the
 development server is running. It compares the preserved original design with
 the latest generated site.
 
+A complete sample Site Rescue diagnostic for the same made-up company is at
+http://localhost:8000/sample/ (`src/static/sample/`). The hero caption and the
+"What's in the diagnostic?" FAQ link to it, and a test checks that it covers
+everything that FAQ answer promises.
+
 The public working demos are available at http://localhost:8000/demo/. They use
 Rosebud Cleaning, the same fictional company as the homepage's sample
 diagnostic, and browser-local synthetic data, so visitors can safely complete

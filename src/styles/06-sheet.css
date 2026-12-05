@@ -94,3 +94,11 @@
   font-family:var(--font-body); font-size:var(--t-small); font-style:italic;
   color:var(--slate);
 }
+
+.sheet__more{
+  display:flex; align-items:center; min-height:44px; width:fit-content;
+  font-family:var(--font-display); font-style:normal; font-weight:700;
+  color:var(--pen);
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;
+}
+.sheet__more:hover{ text-decoration-thickness:2px; }
