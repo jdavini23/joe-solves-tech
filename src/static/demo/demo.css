@@ -44,6 +44,8 @@ h1,h2{font-stretch:82%;text-wrap:balance}
 .eyebrow,.panel-kicker{display:block;margin:0 0 6px;color:var(--pen);font-size:14px;line-height:1.2;font-weight:600}
 .view-heading h1{margin:0;font-size:clamp(40px,6vw,72px);font-weight:800;line-height:.95;letter-spacing:-.015em}
 .view-heading>div>p:last-child{max-width:640px;margin:14px 0 0;color:var(--slate);font-size:17px}
+.view-heading>div>p.fixes{max-width:640px;margin:12px 0 0;padding-left:12px;border-left:3px solid var(--pen);color:var(--carbon);font-size:15px;line-height:1.45}
+.view-heading>div>p.fixes strong{font-weight:750}
 .flow{display:flex;gap:0;flex-wrap:wrap;justify-content:flex-end;border:1px solid var(--rule-strong);border-radius:var(--radius);overflow:hidden}
 .flow span{padding:8px 12px;color:var(--slate);font-size:13px;font-weight:600;background:var(--sheet)}
 .flow span+span{border-left:1px solid var(--rule)}

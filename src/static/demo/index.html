@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <meta name="description" content="Working automation demos for a fictional home-cleaning company, built by Joe Solves Tech.">
+  <meta name="description" content="What the Site Rescue fixes look like, built on a fictional home-cleaning company by Joe Solves Tech.">
   <meta property="og:title" content="Working demos for a made-up cleaning company, by Joe Solves Tech">
-  <meta property="og:description" content="Try a lead-to-invoice workflow, owner dashboard, and guarded estimate assistant.">
+  <meta property="og:description" content="Try a quote form that texts the owner and runs to invoice, plus an after-hours estimate form.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joe-solves-tech.vercel.app/demo/">
   <meta property="og:image" content="https://joe-solves-tech.vercel.app/og-demo.png">
@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Working demos for a made-up cleaning company, by Joe Solves Tech">
-  <meta name="twitter:description" content="Try a lead-to-invoice workflow, owner dashboard, and guarded estimate assistant.">
+  <meta name="twitter:description" content="Try a quote form that texts the owner and runs to invoice, plus an after-hours estimate form.">
   <meta name="twitter:image" content="https://joe-solves-tech.vercel.app/og-demo.png">
   <title>Working demos for a made-up cleaning company, by Joe Solves Tech</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,14 +26,14 @@
 <body>
   <header class="demo-header">
     <div class="shell demo-header__inner">
-      <a class="demo-brand" href="/demo/#intake" aria-label="Northstar Home Cleaning demos">
+      <a class="demo-brand" href="/demo/#intake" aria-label="Rosebud Cleaning demos">
         <span class="demo-brand__mark" aria-hidden="true">✦</span>
-        <span><strong>Northstar</strong><small>Home Cleaning, a demo company</small></span>
+        <span><strong>Rosebud</strong><small>Cleaning, a made-up company</small></span>
       </a>
       <nav class="demo-nav" aria-label="Working demos">
         <a href="#intake" data-view-link="intake">Intake</a>
         <a href="#dashboard" data-view-link="dashboard">Dashboard</a>
-        <a href="#assistant" data-view-link="assistant">Assistant</a>
+        <a href="#assistant" data-view-link="assistant">Estimates</a>
       </nav>
       <a class="back-link" href="/">Back to Joe Solves Tech</a>
     </div>
@@ -41,7 +41,7 @@
 
   <div class="demo-notice">
     <div class="shell demo-notice__inner">
-      <p><strong>Working sandbox:</strong> Northstar is fictional and every record is synthetic. Your changes stay in this browser.</p>
+      <p><strong>Working sandbox:</strong> Rosebud is fictional and every record is synthetic. Your changes stay in this browser.</p>
       <button class="text-button" type="button" id="reset-demo">Reset demo data</button>
     </div>
   </div>
@@ -53,6 +53,7 @@
           <p class="eyebrow">Demo 1: Intake to invoice</p>
           <h1 id="intake-title">One request. No retyping.</h1>
           <p>Submit a cleaning request, then move it through a complete quote-to-invoice workflow.</p>
+          <p class="fixes"><strong>Fixes finding 1</strong> from the sample diagnostic: the quote form that sends to an inbox nobody checks. Here the request texts the owner and carries through to the invoice.</p>
         </div>
         <div class="flow" aria-label="Workflow stages">
           <span class="is-current" data-flow="request">1 Request</span>
@@ -111,23 +112,23 @@
         <section class="panel"><div class="panel-heading"><div><span class="panel-kicker">Today</span><h2>Needs attention</h2></div></div><div id="attention-list"></div></section>
         <section class="panel"><div class="panel-heading"><div><span class="panel-kicker">Pipeline</span><h2>Recent activity</h2></div></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Stage</th><th>Value</th></tr></thead><tbody id="activity-table"></tbody></table></div></section>
       </div>
-      <section class="summary-panel"><span class="panel-kicker">Automated owner email</span><h2>Good morning, Joe.</h2><pre id="daily-summary"></pre></section>
+      <section class="summary-panel"><span class="panel-kicker">Automated owner email</span><h2>Good morning.</h2><pre id="daily-summary"></pre></section>
     </section>
 
     <section class="view" id="assistant" data-view="assistant" aria-labelledby="assistant-title" hidden>
       <div class="view-heading">
-        <div><p class="eyebrow">Demo 3: After-hours assistant</p><h1 id="assistant-title">Helpful at 11pm. Careful, too.</h1><p>The assistant follows an approved price sheet, labels estimates clearly, and creates a qualified lead.</p></div>
-        <button class="button button--secondary" type="button" id="restart-chat">Restart conversation</button>
+        <div><p class="eyebrow">Demo 3: After-hours estimates</p><h1 id="assistant-title">Answers at 11pm. Careful, too.</h1><p>A guided estimate form, not an AI chatbot. It follows the approved price sheet, labels every estimate clearly, and saves a lead for the morning.</p><p class="fixes"><strong>Goes past the sample diagnostic:</strong> for the enquiries that arrive after you close.</p></div>
+        <button class="button button--secondary" type="button" id="restart-chat">Start over</button>
       </div>
       <div class="assistant-layout">
-        <section class="chat-panel" aria-label="Estimate assistant">
-          <div class="chat-header"><span class="assistant-avatar">N</span><div><strong>Northstar assistant</strong><small><span class="online-dot"></span> Online in demo mode</small></div></div>
+        <section class="chat-panel" aria-label="After-hours estimate form">
+          <div class="chat-header"><span class="assistant-avatar">R</span><div><strong>Rosebud estimates</strong><small><span class="online-dot"></span> Online in demo mode</small></div></div>
           <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
           <form class="chat-composer" id="chat-form"><input id="chat-input" aria-label="Your reply" autocomplete="off" placeholder="Type your answer…"><button type="submit" aria-label="Send reply">Send</button></form>
         </section>
         <aside class="panel guardrail-panel">
-          <span class="panel-kicker">What keeps it honest</span><h2>Assistant guardrails</h2>
-          <ul><li>Only uses the published demo price sheet.</li><li>Returns a range, never a binding quote.</li><li>Asks for missing information instead of guessing.</li><li>Does not promise availability.</li><li>Saves a structured lead for human follow-up.</li></ul>
+          <span class="panel-kicker">What keeps it honest</span><h2>Estimate guardrails</h2>
+          <ul><li>Only uses the published demo price sheet.</li><li>Returns a range, never a binding quote.</li><li>Asks for missing information instead of guessing.</li><li>Follows a fixed script. No AI, so it cannot improvise.</li><li>Does not promise availability.</li><li>Saves a structured lead for human follow-up.</li></ul>
           <div class="price-sheet"><strong>Approved price sheet</strong><span>Standard from $110</span><span>Deep clean × 1.55</span><span>Move-out × 1.8</span><span>Add-ons from $20</span></div>
         </aside>
       </div>

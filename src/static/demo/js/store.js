@@ -1,6 +1,6 @@
 import { SEED_RECORDS } from "./data.js";
 
-const KEY = "northstar-demo-v1";
+const KEY = "rosebud-demo-v1";
 function cloneSeed() { return JSON.parse(JSON.stringify(SEED_RECORDS)); }
 
 export function loadRecords() {
@@ -12,7 +12,7 @@ export function loadRecords() {
 
 export function saveRecords(records) {
   try { localStorage.setItem(KEY, JSON.stringify(records)); } catch (error) { /* private mode */ }
-  window.dispatchEvent(new CustomEvent("northstar:update"));
+  window.dispatchEvent(new CustomEvent("rosebud:update"));
 }
 
 export function addRecord(record) {
@@ -32,5 +32,5 @@ export function resetRecords() { saveRecords(cloneSeed()); }
 
 export function nextId() {
   const highest = loadRecords().reduce((max, record) => Math.max(max, Number(record.id.replace(/\D/g, "")) || 0), 1042);
-  return `NS-${highest + 1}`;
+  return `RB-${highest + 1}`;
 }

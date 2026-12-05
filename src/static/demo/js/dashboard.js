@@ -15,10 +15,10 @@ export function renderDashboard() {
   const records = loadRecords();
   const counts = { lead: 0, quote: 0, job: 0, invoice: 0 };
   records.forEach((record) => { if (counts[record.stage] !== undefined) counts[record.stage] += 1; });
-  const pipeline = records.filter((record) => record.stage !== "paid").reduce((total, record) => total + record.amount, 0);
+  const collected = records.filter((record) => record.stage === "paid").reduce((total, record) => total + record.amount, 0);
   document.getElementById("metric-grid").innerHTML = [
     ["New leads", counts.lead, "Ready to qualify"], ["Quotes waiting", counts.quote, "Needs follow-up"],
-    ["Jobs ready", counts.job, "Next in line"], ["Open pipeline", currency(pipeline), "Across active work"],
+    ["Jobs ready", counts.job, "Next in line"], ["Collected", currency(collected), "From paid invoices"],
   ].map(([label, value, note]) => `<article class="metric"><span>${label}</span><strong>${value}</strong><small>${note}</small></article>`).join("");
 
   const attention = records.filter((record) => ["lead", "quote", "invoice"].includes(record.stage)).slice(0, 5);
@@ -32,5 +32,5 @@ export function initDashboard(showToast) {
     try { await navigator.clipboard.writeText(document.getElementById("daily-summary").textContent); showToast("Daily summary copied"); }
     catch (error) { showToast("Select the summary to copy it"); }
   });
-  window.addEventListener("northstar:update", renderDashboard);
+  window.addEventListener("rosebud:update", renderDashboard);
 }
